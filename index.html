@@ -48,7 +48,7 @@
       "name": "Syll",
       "url": "https://syll.me/",
       "logo": "https://syll.me/assets/app-icon.png",
-      "email": "hello@syll.me"
+      "email": "syll.support@gmail.com"
     },
     {
       "@type": "SoftwareApplication",
@@ -160,20 +160,19 @@ tailwind.config = {
   .cap-name { @apply truncate text-[13px] font-bold text-ink-400 transition-colors; }
   .cap.on .cap-name { @apply text-ink-950; }
 
-  /* Floating notes beside the phone (wide screens only) */
-  .float { @apply absolute z-[2] hidden xl:flex items-center gap-2.5 whitespace-nowrap rounded-2xl bg-white py-2 ps-2 pe-3.5 text-[15px] font-bold shadow-[0_18px_40px_-16px_rgba(19,18,23,.35),0_0_0_1px_rgba(19,18,23,.05)] animate-bob; }
-  .float i { @apply grid place-items-center w-8 h-8 rounded-[10px] text-white; }
-  .float svg { @apply w-[18px] h-[18px]; }
 
-  /* Why Syll cards (dark band) */
-  .dcard { @apply flex flex-col rounded-[20px] bg-[#1D1C23] p-8; }
-  .dcard h3 { @apply text-[22px] font-extrabold tracking-[-.6px] leading-tight text-white mb-2; }
-  .dcard > p { @apply text-[15px] text-ink-400 mb-6; }
+  /* One frame for every product demo, so the page reads as one surface. */
+  .panel { @apply rounded-[32px] bg-ink-50 p-6 shadow-[inset_0_0_0_1.5px_theme(colors.ink.100)] sm:p-9; }
+
+  /* Why Syll cards */
+  .dcard { @apply panel flex flex-col p-8 sm:p-8; }
+  .dcard h3 { @apply text-[22px] font-extrabold tracking-[-.6px] leading-tight text-ink-950 mb-2; }
+  .dcard > p { @apply text-[15px] text-ink-500 mb-6; }
   .dic { @apply grid place-items-center w-11 h-11 mb-[18px] rounded-[14px] text-white; }
   .dic svg { @apply w-[22px] h-[22px]; }
-  .ex { @apply mt-auto grid gap-2.5 rounded-[14px] bg-white/[.06] p-4 text-ink-200; }
+  .ex { @apply mt-auto grid gap-2.5 rounded-[20px] bg-white p-4 text-ink-600; }
   .ex-row { @apply flex items-center justify-between gap-2.5 text-[15px]; }
-  .ex-row b { @apply font-bold text-white; }
+  .ex-row b { @apply font-bold text-ink-950; }
 
   .faq summary { @apply flex cursor-pointer list-none justify-between gap-4 py-[22px] text-[19px] font-bold tracking-[-.3px]; }
   .faq summary::-webkit-details-marker { display: none; }
@@ -200,10 +199,12 @@ tailwind.config = {
 /* What utilities can't express: highlight, hero wash, SVG chart, score ring, stamps, Rive host, entrance. */
 /* Behind the line above, so its descenders stay visible. */
 .hl { position: relative; z-index: -1; background: #FFD84A; padding: 0 .14em; margin: 0 -.08em; border-radius: .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* The hero's wash, echoed softly down the page (.glow) instead of coloured bands. */
+.glow { background: radial-gradient(closest-side, rgba(220,230,251,.8), transparent) center / 100% 100% no-repeat; }
 .hero-bg { background:
   radial-gradient(600px 420px at 82% 32%, #DCE6FB, transparent 70%),
-  radial-gradient(520px 360px at 62% 96%, #FFF4C5, transparent 70%),
-  radial-gradient(420px 300px at 0% 0%, #FFF1EE, transparent 70%); }
+  radial-gradient(520px 300px at 62% 72%, #FFF4C5, transparent 70%),
+  radial-gradient(420px 300px at 0% 30%, #FFF1EE, transparent 70%); }
 
 .curve .axis { stroke: #E2E2E7; stroke-width: 1.5; }
 .curve path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -417,20 +418,9 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
         <button class="cap" type="button" tabindex="-1"><span class="cap-seg"><i></i></span><span class="cap-name" data-i18n="t.listen">Listen</span></button>
         <button class="cap" type="button" tabindex="-1"><span class="cap-seg"><i></i></span><span class="cap-name" data-i18n="demo.done">Done</span></button>
       </div>
-      <div class="float start-[-150px] top-[110px]" aria-hidden="true"><i class="bg-green-500"><svg><use href="#i-plus"/></svg></i><span data-i18n="float.new">+4 new words</span></div>
-      <div class="float start-[-196px] top-[300px] [animation-delay:-1.7s]" aria-hidden="true"><i class="bg-blue-500"><svg><use href="#i-repeat"/></svg></i><span data-i18n="float.due">12 words to review</span></div>
-      <div class="float bottom-[150px] start-[-160px] [animation-delay:-3.4s]" aria-hidden="true"><i class="bg-sun-400 !text-ink-950"><svg><use href="#i-clock"/></svg></i><span data-i18n="float.time">About 10 min</span></div>
     </div>
   </div>
 </header>
-
-<div class="border-y border-ink-200 bg-white">
-  <div class="wrap grid md:grid-cols-3">
-    <div class="py-5 md:py-7 md:pe-6"><b class="block text-[26px] font-extrabold tracking-[-.8px] text-blue-500" data-i18n="strip.1b">5–15 min</b><span class="text-[15px] text-ink-500" data-i18n="strip.1s">per lesson</span></div>
-    <div class="border-t-[1.5px] border-ink-100 py-5 md:border-s md:border-t-0 md:border-ink-200 md:px-6 md:py-7"><b class="block text-[26px] font-extrabold tracking-[-.8px] text-sun-700" dir="ltr">A1 → C2</b><span class="text-[15px] text-ink-500" data-i18n="strip.2s">start at your level</span></div>
-    <div class="border-t-[1.5px] border-ink-100 py-5 md:border-s md:border-t-0 md:border-ink-200 md:px-6 md:py-7"><b class="block text-[26px] font-extrabold tracking-[-.8px] text-green-600" dir="ltr" data-i18n="strip.3b">10+</b><span class="text-[15px] text-ink-500" data-i18n="strip.3s">kinds of practice, from listening to speaking</span></div>
-  </div>
-</div>
 
 <!-- ============ COLLECTIONS ============ -->
 <!-- Names and topics come from the backend's catalogs (CATALOG in index-i18n.js); "+N" counts the collection's other topics. -->
@@ -443,13 +433,13 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
 </section>
 
 <!-- ============ HOW IT WORKS ============ -->
-<section class="bg-blue-500 py-20 text-white md:py-28" id="how">
+<section class="glow pb-12 pt-20 md:pb-16 md:pt-28" id="how">
   <div class="wrap">
-    <h2 class="h2 in-view mb-10 md:mb-14" data-i18n-html="how.h2">Set up once.<br>Then a few minutes a day.</h2>
+    <h2 class="h2 in-view mx-auto mb-10 text-center md:mb-14" data-i18n-html="how.h2">Set up once.<br>Then a few minutes a day.</h2>
     <div class="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <div class="in-view flex flex-col gap-3 rounded-3xl bg-white/[.12] p-3.5">
-        <div class="px-2 pt-1 text-[13px] font-bold uppercase tracking-[1px]" data-i18n="how.once">Once, at the start</div>
-        <div class="card flex flex-1 flex-col p-5 text-ink-950 shadow-none">
+      <div class="in-view flex flex-col gap-3 rounded-[32px] bg-ink-50 p-3.5 shadow-[inset_0_0_0_1.5px_theme(colors.ink.100)]">
+        <div class="px-2 pt-1 text-[13px] font-bold uppercase tracking-[1px] text-ink-500" data-i18n="how.once">Once, at the start</div>
+        <div class="card flex flex-1 flex-col p-5">
           <div class="how-art bg-blue-50"><span>1</span><img src="assets/illustrations/planner.svg" alt=""></div>
           <h3 class="mb-1.5 mt-5 text-[22px] font-extrabold leading-tight tracking-[-.6px]" data-i18n="how.1h">Pick your goal and level</h3>
           <p class="text-[15px] text-ink-500" data-i18n="how.1p">Not sure of your level? Take a quick test.</p>
@@ -458,10 +448,10 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
           </div></div>
         </div>
       </div>
-      <div class="in-view flex flex-col gap-3 rounded-3xl bg-white/[.22] p-3.5">
-        <div class="flex items-center gap-2 px-2 pt-1 text-[13px] font-bold uppercase tracking-[1px]"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-repeat"/></svg><span data-i18n="how.daily">Every day</span></div>
+      <div class="in-view flex flex-col gap-3 rounded-[32px] bg-blue-50 p-3.5 shadow-[inset_0_0_0_1.5px_theme(colors.blue.100)]">
+        <div class="flex items-center gap-2 px-2 pt-1 text-[13px] font-bold uppercase tracking-[1px] text-blue-700"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-repeat"/></svg><span data-i18n="how.daily">Every day</span></div>
         <div class="grid flex-1 gap-3 sm:grid-cols-2">
-          <div class="card flex flex-col p-5 text-ink-950 shadow-none">
+          <div class="card flex flex-col p-5">
             <div class="how-art bg-green-50"><span>2</span><img src="assets/illustrations/ringcards-spot.svg" alt=""></div>
             <h3 class="mb-1.5 mt-5 text-[22px] font-extrabold leading-tight tracking-[-.6px]" data-i18n="how.2h">Review before you forget</h3>
             <p class="text-[15px] text-ink-500" data-i18n="how.2p">Each lesson starts with the words you’re about to lose.</p>
@@ -471,7 +461,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
               <div class="flex items-center justify-between rounded-xl bg-ink-50 px-3 py-2.5"><b lang="en">master</b><span class="text-[13px] font-bold text-green-700" data-i18n="due.solid">Got it</span></div>
             </div></div>
           </div>
-          <div class="card flex flex-col p-5 text-ink-950 shadow-none">
+          <div class="card flex flex-col p-5">
             <div class="how-art bg-blue-50"><span>3</span><img src="assets/illustrations/box-card-spot.svg" alt=""></div>
             <h3 class="mb-1.5 mt-5 text-[22px] font-extrabold leading-tight tracking-[-.6px]" data-i18n="how.3h">Learn new words</h3>
             <p class="text-[15px] text-ink-500" data-i18n="how.3p">Meaning, sound, example, then practice until it sticks.</p>
@@ -484,6 +474,35 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
               <span class="chip"><svg><use href="#i-mic"/></svg><span data-i18n="t.speak">Say it</span></span>
             </div></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY SYLL ============ -->
+<section class="pb-20 md:pb-28" id="why">
+  <div class="wrap">
+    <h3 class="h3 in-view mb-8 text-center md:mb-10" data-i18n="diff.h2">Learn it your way.</h3>
+    <div class="grid gap-5 md:grid-cols-2">
+      <div class="dcard in-view">
+        <span class="dic bg-blue-500"><svg><use href="#i-layers"/></svg></span>
+        <h3 data-i18n="d2.h">Learn the meaning you need</h3>
+        <p data-i18n="d2.p">One meaning at a time. Nail it, then unlock the next.</p>
+        <div class="ex" aria-hidden="true">
+          <div class="flex items-baseline gap-2.5"><b class="text-2xl font-extrabold tracking-[-.5px] text-ink-950" lang="en">grasp</b><span lang="en" dir="ltr">/ɡræsp/</span></div>
+          <div class="ex-row"><span data-i18n="d2.m1">hold tightly</span><span class="tag bg-green-50 text-green-700" data-i18n="tag.known">Known</span></div>
+          <div class="ex-row"><span data-i18n="d2.m2">understand fully</span><span class="tag bg-blue-50 text-blue-700" data-i18n="tag.next">Up next</span></div>
+        </div>
+      </div>
+      <div class="dcard in-view">
+        <span class="dic bg-coral-500"><svg><use href="#i-repeat"/></svg></span>
+        <h3 data-i18n="d3.h">No pile of reviews to dread</h3>
+        <p data-i18n="d3.p">Busy for a few days? Your lessons stay bite-sized.</p>
+        <div class="ex" aria-hidden="true">
+          <div class="ex-row"><span data-i18n="d3.wait">Words waiting for review</span><b class="tabular-nums">86</b></div>
+          <div class="h-2 overflow-hidden rounded-full bg-ink-100"><i class="block h-full w-[23%] rounded-full bg-blue-500"></i></div>
+          <div class="ex-row"><span data-i18n="d3.today">Today’s lesson</span><b class="whitespace-nowrap tabular-nums" data-i18n="d3.val">20 words</b></div>
         </div>
       </div>
     </div>
@@ -504,7 +523,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
           <li class="check"><svg><use href="#i-check"/></svg><span data-i18n="b1.c2">Know it well? Reviews space out</span></li>
         </ul>
       </div>
-      <div class="in-view rounded-[32px] bg-blue-50 p-6 sm:p-9" dir="ltr">
+      <div class="panel in-view" dir="ltr">
         <svg class="curve h-auto w-full overflow-visible" viewBox="0 0 420 230" role="img" data-i18n-aria="curve.aria" aria-label="Chart: without review you forget; with Syll you remember longer after each review">
           <line class="axis" x1="30" y1="200" x2="410" y2="200"/><line class="axis" x1="30" y1="20" x2="30" y2="200"/>
           <text x="36" y="16" data-i18n="curve.y">Memory</text>
@@ -523,14 +542,14 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
       </div>
     </div>
 
-    <div class="in-view mt-24 rounded-[32px] bg-blue-500 px-6 py-10 text-center text-white sm:px-10 sm:py-12 lg:mt-32">
+    <div class="glow in-view mt-24 px-6 pt-12 text-center lg:mt-32">
       <h3 class="h3 mb-6" data-i18n="mid.h" data-only="live">Try your first lesson on your next break.</h3>
       <div class="flex flex-wrap justify-center gap-3" data-only="live">
         <a class="store store-apple" href="#" aria-label="App Store" data-store="apple" data-place="mid"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small data-i18n="store.apple">Download on the</small><b>App Store</b></span></a>
         <a class="store store-google" href="#" aria-label="Google Play" data-store="google" data-place="mid"><svg aria-hidden="true"><use href="#i-gplay"/></svg><span><small data-i18n="store.google">Get it on</small><b>Google Play</b></span></a>
       </div>
       <h3 class="h3 mb-6" data-i18n="mid.hWait" data-only="prelaunch">Want Syll on launch day?</h3>
-      <div class="wl-dark mx-auto max-w-[520px] text-start" data-only="prelaunch" data-waitlist="mid"></div>
+      <div class="mx-auto max-w-[520px] text-start" data-only="prelaunch" data-waitlist="mid"></div>
     </div>
 
     <div class="mt-24 grid items-center gap-9 lg:mt-32 lg:grid-cols-2 lg:gap-[72px]">
@@ -542,7 +561,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
           <li class="check"><svg><use href="#i-check"/></svg><span data-i18n="b2.c2">Mistakes never cost you progress</span></li>
         </ul>
       </div>
-      <div class="in-view flex flex-col items-center rounded-[32px] bg-green-50 p-6 text-center sm:p-9" role="img" data-i18n-aria="pron.aria" aria-label="Example: confident scored 82, the syllable “dent” needs work (Premium)">
+      <div class="panel in-view flex flex-col items-center text-center" role="img" data-i18n-aria="pron.aria" aria-label="Example: confident scored 82, the syllable “dent” needs work (Premium)">
         <!-- The score is a Premium feature; free takes are only checked as right or wrong. -->
         <span class="tag -mt-2 mb-1 self-end bg-grape-100 text-grape-700 sm:-me-3 sm:-mt-3" aria-hidden="true">Premium</span>
         <div class="pron-word text-[40px] font-extrabold tracking-[-.8px]" lang="en" dir="ltr" aria-hidden="true"><span class="ok" style="animation-delay:600ms">con</span><span class="ok" style="animation-delay:760ms">fi</span><span class="bad" style="animation-delay:920ms">dent</span></div>
@@ -571,7 +590,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
           <li class="check"><svg><use href="#i-check"/></svg><span data-i18n="b3.c3">Watch your vocabulary grow every week</span></li>
         </ul>
       </div>
-      <div class="in-view rounded-[32px] bg-sun-100 p-6 sm:p-9">
+      <div class="panel in-view">
         <div class="mx-auto grid max-w-[440px] gap-4 rounded-[20px] bg-white p-4 sm:p-5" aria-hidden="true">
           <div class="flex items-baseline justify-between font-bold"><span data-i18n="j.title">Learning journey</span><span class="text-[13px] font-semibold text-ink-500" data-i18n="j.week">This week</span></div>
           <div><b class="block text-[26px] font-extrabold tabular-nums tracking-[-.6px]" dir="ltr">+24</b><small class="block text-[13px] font-semibold text-ink-500" data-i18n="j.new">New words this week</small><p class="mt-1.5 text-[15px] text-ink-500"><b class="font-semibold text-ink-800" lang="en">persist, progress, flourish</b> <span data-i18n="j.more">and 21 more</span></p></div>
@@ -596,7 +615,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
           <li class="check"><svg><use href="#i-check"/></svg><span data-i18n="b4.c3">A new set of 12 paintings to collect each year</span></li>
         </ul>
       </div>
-      <div class="in-view rounded-[32px] bg-coral-50 p-6 sm:p-9" role="img" data-i18n-aria="pz.aria" aria-label="Example: a quick game of matching, stress and spelling wins the last piece, which completes a koi painting">
+      <div class="panel in-view" role="img" data-i18n-aria="pz.aria" aria-label="Example: a quick game of matching, stress and spelling wins the last piece, which completes a koi painting">
         <div class="relative mx-auto grid max-w-[380px] gap-3 rounded-[20px] bg-white p-4 sm:p-5" id="pzCard" aria-hidden="true">
           <div class="rounded-2xl bg-ink-50 p-3.5" dir="ltr">
             <div class="flex items-center gap-3">
@@ -628,37 +647,8 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
           <li class="check"><svg><use href="#i-check"/></svg><span data-i18n="b5.c3">A stamp set made from your own words, ready to share</span></li>
         </ul>
       </div>
-      <div class="in-view flex justify-center rounded-[32px] bg-blue-50 px-6 py-9 sm:p-9" role="img" data-i18n-aria="yr.aria" aria-label="Example: a 2027 stamp set made from the words one learner studied that year">
+      <div class="panel in-view flex justify-center py-9" role="img" data-i18n-aria="yr.aria" aria-label="Example: a 2027 stamp set made from the words one learner studied that year">
         <div class="rotate-[-2deg] shadow-[0_30px_60px_-30px_rgba(23,23,23,.45)]" id="yrCard" aria-hidden="true"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHY SYLL ============ -->
-<section class="bg-ink-950 py-20 text-white md:py-28" id="why">
-  <div class="wrap">
-    <h2 class="h2 in-view mb-10 text-center md:mb-14" data-i18n="diff.h2">Learn it your way.</h2>
-    <div class="grid gap-5 md:grid-cols-2">
-      <div class="dcard in-view">
-        <span class="dic bg-blue-500"><svg><use href="#i-layers"/></svg></span>
-        <h3 data-i18n="d2.h">Learn the meaning you need</h3>
-        <p data-i18n="d2.p">One meaning at a time. Nail it, then unlock the next.</p>
-        <div class="ex" aria-hidden="true">
-          <div class="flex items-baseline gap-2.5"><b class="text-2xl font-extrabold tracking-[-.5px] text-white" lang="en">grasp</b><span lang="en" dir="ltr">/ɡræsp/</span></div>
-          <div class="ex-row"><span data-i18n="d2.m1">hold tightly</span><span class="tag bg-green-50 text-green-700" data-i18n="tag.known">Known</span></div>
-          <div class="ex-row"><span data-i18n="d2.m2">understand fully</span><span class="tag bg-blue-50 text-blue-700" data-i18n="tag.next">Up next</span></div>
-        </div>
-      </div>
-      <div class="dcard in-view">
-        <span class="dic bg-coral-500"><svg><use href="#i-repeat"/></svg></span>
-        <h3 data-i18n="d3.h">No pile of reviews to dread</h3>
-        <p data-i18n="d3.p">Busy for a few days? Your lessons stay bite-sized.</p>
-        <div class="ex" aria-hidden="true">
-          <div class="ex-row"><span data-i18n="d3.wait">Words waiting for review</span><b class="tabular-nums">86</b></div>
-          <div class="h-2 overflow-hidden rounded-full bg-white/[.14]"><i class="block h-full w-[23%] rounded-full bg-blue-500"></i></div>
-          <div class="ex-row"><span data-i18n="d3.today">Today’s lesson</span><b class="whitespace-nowrap tabular-nums" data-i18n="d3.val">20 words</b></div>
-        </div>
       </div>
     </div>
   </div>
@@ -698,10 +688,10 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
   <div class="wrap flex flex-wrap items-center justify-between gap-4">
     <a class="flex items-center gap-2 text-ink-950" href="#"><img class="h-[34px] w-[34px] rounded-[10px] ring-1 ring-ink-200" src="assets/brand-icon.png" alt=""><span class="text-xl font-extrabold tracking-[-.6px]">Syll</span></a>
     <nav class="flex flex-wrap gap-[22px]">
-      <span>© 2026 Syll</span>
+      <span>© 2026 August Lab</span>
       <a class="hover:text-ink-950" href="privacy.html" data-i18n="f.privacy">Privacy</a>
       <a class="hover:text-ink-950" href="terms.html" data-i18n="f.terms">Terms</a>
-      <a class="hover:text-ink-950" href="mailto:hello@syll.me" data-i18n="f.contact">Contact</a>
+      <a class="hover:text-ink-950" href="mailto:syll.support@gmail.com" data-i18n="f.contact">Contact</a>
     </nav>
   </div>
 </footer>
