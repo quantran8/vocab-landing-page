@@ -2,7 +2,11 @@
 
 Static page: `index.html` (+ `index-i18n.js`, 12 languages, English fallback; Chinese: `zh-Hans` for zh, zh-CN, zh-SG, zh-Hans, `zh-Hant` for zh-TW, zh-HK, zh-MO, zh-Hant). All settings sit in `window.SYLL_LANDING` in the page's `<head>`.
 
-Hosted on GitHub Pages from `main` (root folder, no build; `.nojekyll` serves the files as they are). Paths the comments name outside this repo (`Syll/…`, `design/…`, `Localizable.xcstrings`) are in the iOS app repo; `modules/…`, `content/…` and `content-pipeline/…` are in the backend repo.
+Hosted on GitHub Pages from `main` (root folder; `.nojekyll` serves the files as they are, so build output is committed). Paths the comments name outside this repo (`Syll/…`, `design/…`, `Localizable.xcstrings`) are in the iOS app repo; `modules/…`, `content/…` and `content-pipeline/…` are in the backend repo.
+
+## Build
+
+After changing `index.html`, `index-i18n.js`, `src/styles.css` or `tailwind.config.js`, run `npm install` (once) and `npm run build`, then commit the output: `assets/styles.css`, the language folders and `sitemap.xml`. Do not edit those by hand.
 
 ## Launch modes
 
@@ -55,7 +59,8 @@ Hosted on GitHub Pages from `main` (root folder, no build; `.nojekyll` serves th
 
 ## SEO
 
-- One page, 12 languages: each language is indexed at `https://syll.me/?lang=<code>` (English at `https://syll.me/`). `applyLang()` sets `<link rel="canonical">` to the current language's URL; the `hreflang` alternates in `<head>` and `sitemap.xml` list every language. A new language in `LANGS` means adding it to both.
+- One URL per language: English at `https://syll.me/`, the rest at `https://syll.me/<code in lower case>/`, each served as translated HTML with its own title, description and canonical. `scripts/build.mjs` writes those pages and `sitemap.xml`. A new language in `LANGS` also needs its `hreflang` line in `index.html`. Old `?lang=<code>` links redirect in the page script.
+- `desc` (and the `<meta name="description">` in `index.html`) says "coming soon": change it at launch.
 - `title` in `index-i18n.js` leads with the keyword for "English vocabulary app" in that language, then the tagline. Keep the brand first and the keyword in the first ~40 characters.
 - Structured data (JSON-LD in `<head>`): WebSite, Organization, SoftwareApplication. Add `aggregateRating` and the store URLs once the app is live.
 - `robots.txt` points to `sitemap.xml`. After a deploy, submit the sitemap in Google Search Console (domain property `syll.me`).

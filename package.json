@@ -1,0 +1,11 @@
+{
+  "name": "syll-landing",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i src/styles.css -o assets/styles.css --minify && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "parse5": "^7.2.1",
+    "tailwindcss": "3.4.16"
+  }
+}

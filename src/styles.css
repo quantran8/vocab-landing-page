@@ -1,0 +1,85 @@
+/* Built into assets/styles.css: npm run build */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink-950 font-sans text-[17px] leading-[1.45] antialiased overflow-x-hidden; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-500 rounded-lg; }
+  /* Tight display tracking suits Latin type only. */
+  :is(:lang(hi), :lang(ja), :lang(ko), :lang(zh-Hans), :lang(zh-Hant), :lang(th), :lang(ar)) .display { letter-spacing: 0; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-[min(1120px,calc(100%-40px))]; }
+  .display { @apply font-extrabold tracking-[-.035em] leading-[1.06]; }
+  .h2 { @apply display text-[clamp(34px,4.4vw,52px)]; }
+  .h3 { @apply display text-[clamp(28px,3.4vw,40px)] leading-[1.1]; }
+  .lead { @apply text-[19px] text-ink-500; }
+  .card { @apply rounded-[20px] bg-white shadow-[inset_0_0_0_2px_theme(colors.ink.200)]; }
+
+  /* Buttons: 50pt capsules on a depth edge (DESIGN_SYSTEM §5.1) */
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[50px] px-6 mb-1 rounded-full bg-ink-800 text-white font-bold text-base no-underline shadow-[0_4px_0_theme(colors.ink.950)] transition active:translate-y-1 active:shadow-none; }
+  .store { @apply btn justify-start gap-2.5 min-w-[188px] px-[22px] text-start leading-[1.1]; }
+  .store-apple { @apply bg-ink-950 text-white shadow-[0_4px_0_#000]; }
+  .store-google { @apply bg-white text-ink-950 shadow-[inset_0_0_0_2px_theme(colors.ink.200),0_4px_0_theme(colors.ink.300)]; }
+  .store svg { @apply w-[26px] h-[26px] flex-none; }
+  .store small { @apply block text-[11px] font-semibold opacity-80; }
+  .store b { @apply text-[19px]; }
+
+  .how-art { @apply relative grid h-[168px] place-items-center rounded-2xl; }
+  .how-art span { @apply absolute start-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-blue-500 font-extrabold text-white; }
+  .how-art img { @apply h-[128px] w-[150px] object-contain sm:max-lg:mt-7 sm:max-lg:h-[104px] sm:max-lg:w-[108px]; }
+
+  .chip { @apply inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full bg-white text-sm font-semibold shadow-[inset_0_0_0_2px_theme(colors.ink.200)]; }
+  .chip svg { @apply w-4 h-4 text-blue-500; }
+  .chip-on { @apply bg-blue-50 text-blue-700 shadow-[inset_0_0_0_2px_theme(colors.blue.500)]; }
+  .tag { @apply flex-none whitespace-nowrap rounded-full px-[9px] py-1 text-xs font-bold; }
+  .check { @apply flex gap-3 items-start; }
+  .check > svg { @apply w-[26px] h-[26px] flex-none p-[5px] rounded-full bg-blue-50 text-blue-600; }
+
+  /* App screen option tile (ChoiceOptionFace) */
+  .opt { @apply grid min-h-[60px] place-items-center rounded-2xl border-2 px-4 py-3 text-center text-[22px] leading-tight; }
+  .opt-ok { @apply border-green-500 bg-green-50 text-green-800 shadow-[0_3px_0_theme(colors.green.200)]; }
+  .opt-off { @apply border-ink-200 bg-white text-ink-400 shadow-[0_3px_0_theme(colors.ink.200)]; }
+
+  /* Hero demo (heroDemo below): the app's tiles and the labels under the phone */
+  .cap { @apply grid gap-1.5 text-start; }
+  .cap-seg { @apply block h-1.5 overflow-hidden rounded-full bg-ink-200; }
+  .cap-seg i { @apply block h-full w-full origin-left bg-blue-500 rtl:origin-right; transform: scaleX(0); }
+  .cap-name { @apply truncate text-[13px] font-bold text-ink-400 transition-colors; }
+  .cap.on .cap-name { @apply text-ink-950; }
+
+
+  /* One frame for every product demo, so the page reads as one surface. */
+  .panel { @apply rounded-[32px] bg-ink-50 p-6 shadow-[inset_0_0_0_1.5px_theme(colors.ink.100)] sm:p-9; }
+
+  /* Why Syll cards */
+  .dcard { @apply panel flex flex-col p-8 sm:p-8; }
+  .dcard h3 { @apply text-[22px] font-extrabold tracking-[-.6px] leading-tight text-ink-950 mb-2; }
+  .dcard > p { @apply text-[15px] text-ink-500 mb-6; }
+  .dic { @apply grid place-items-center w-11 h-11 mb-[18px] rounded-[14px] text-white; }
+  .dic svg { @apply w-[22px] h-[22px]; }
+  .ex { @apply mt-auto grid gap-2.5 rounded-[20px] bg-white p-4 text-ink-600; }
+  .ex-row { @apply flex items-center justify-between gap-2.5 text-[15px]; }
+  .ex-row b { @apply font-bold text-ink-950; }
+
+  .faq summary { @apply flex cursor-pointer list-none justify-between gap-4 py-[22px] text-[19px] font-bold tracking-[-.3px]; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { @apply w-5 h-5 mt-[3px] flex-none text-ink-500 transition-transform; }
+  .faq details[open] summary svg { @apply rotate-180; }
+  .faq details p { @apply pb-[22px] text-ink-500; }
+
+  .wl-row { @apply flex gap-3 max-sm:flex-col; }
+  .wl-input { @apply h-[50px] min-w-0 flex-1 max-sm:flex-none rounded-full bg-white px-[22px] text-[17px] text-ink-950 outline-none shadow-[inset_0_0_0_2px_theme(colors.ink.200)] placeholder:text-ink-400 focus:shadow-[inset_0_0_0_2px_theme(colors.blue.500)]; }
+  .wl-input[aria-invalid="true"] { @apply shadow-[inset_0_0_0_2px_theme(colors.coral.500)]; }
+  .wl-note { @apply mt-3 text-[15px] text-ink-500; }
+  .wl-msg { @apply mt-2 text-[15px] font-semibold text-coral-600; }
+  .wl-msg:empty { @apply hidden; }
+  .wl-done:not([hidden]) { @apply flex items-start gap-3 rounded-[20px] bg-white p-5 text-start text-ink-950 shadow-[inset_0_0_0_2px_theme(colors.ink.200)]; }
+  .wl-done-icon { @apply flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green-500 text-white; }
+  .wl-done-icon svg { @apply h-5 w-5; }
+  .wl-again { @apply mt-1 text-[15px] font-semibold text-blue-600 underline underline-offset-2; }
+  .wl-dark .wl-msg { @apply text-white; }
+  .wl-dark .wl-note { @apply text-white/80; }
+}

@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syll — English Vocabulary App: Learn Words That Stick</title>
-<meta name="description" content="Syll is an English vocabulary app: a few minutes a day, the words you need, reviewed before you forget, and spoken out loud. Free on iPhone and Android.">
-<link rel="icon" href="assets/app-icon.png">
-<!-- SEO: canonical is set per language by applyLang(); keep these alternates in step with LANGS and sitemap.xml (README → SEO). -->
+<meta name="description" content="Syll is an English vocabulary app: a few minutes a day, the words you need, reviewed before you forget, and spoken out loud. Free, coming soon to iPhone and Android.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://syll.me/">
+<!-- SEO: this file is the English page and the source of /<lang>/ (npm run build). Keep these alternates in step with LANGS (README → SEO). -->
 <link rel="alternate" hreflang="x-default" href="https://syll.me/">
 <link rel="alternate" hreflang="en" href="https://syll.me/">
-<link rel="alternate" hreflang="vi" href="https://syll.me/?lang=vi">
-<link rel="alternate" hreflang="hi" href="https://syll.me/?lang=hi">
-<link rel="alternate" hreflang="es" href="https://syll.me/?lang=es">
-<link rel="alternate" hreflang="ja" href="https://syll.me/?lang=ja">
-<link rel="alternate" hreflang="pt-BR" href="https://syll.me/?lang=pt-BR">
-<link rel="alternate" hreflang="ko" href="https://syll.me/?lang=ko">
-<link rel="alternate" hreflang="zh-Hans" href="https://syll.me/?lang=zh-Hans">
-<link rel="alternate" hreflang="zh-Hant" href="https://syll.me/?lang=zh-Hant">
-<link rel="alternate" hreflang="th" href="https://syll.me/?lang=th">
-<link rel="alternate" hreflang="ar" href="https://syll.me/?lang=ar">
-<link rel="alternate" hreflang="id" href="https://syll.me/?lang=id">
+<link rel="alternate" hreflang="vi" href="https://syll.me/vi/">
+<link rel="alternate" hreflang="hi" href="https://syll.me/hi/">
+<link rel="alternate" hreflang="es" href="https://syll.me/es/">
+<link rel="alternate" hreflang="ja" href="https://syll.me/ja/">
+<link rel="alternate" hreflang="pt-BR" href="https://syll.me/pt-br/">
+<link rel="alternate" hreflang="ko" href="https://syll.me/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://syll.me/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://syll.me/zh-hant/">
+<link rel="alternate" hreflang="th" href="https://syll.me/th/">
+<link rel="alternate" hreflang="ar" href="https://syll.me/ar/">
+<link rel="alternate" hreflang="id" href="https://syll.me/id/">
 <meta property="og:site_name" content="Syll">
 <meta property="og:url" content="https://syll.me/">
 <meta property="og:title" content="Syll — English Vocabulary App: Learn Words That Stick">
@@ -84,116 +86,6 @@ window.SYLL_LANDING = {
 })();
 </script>
 
-<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-<script>
-/* Colour ramps from Syll/DesignSystem/Tokens/Colors.swift (same config as design/ui-design-mockup/ui-mockup.html). */
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: { sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'Roboto', 'sans-serif'] },
-      colors: {
-        ink:   { 50:'#F7F7F9',100:'#EFEFF2',200:'#E2E2E7',300:'#C8C8D0',400:'#A3A3AE',500:'#80808C',600:'#62626D',700:'#4A4A54',800:'#34343C',900:'#222228',950:'#131217' },
-        blue:  { 50:'#EEF3FD',100:'#DCE6FB',200:'#BACCF6',300:'#92AEEF',400:'#6A8DE6',500:'#3E68DB',600:'#3053C2',700:'#28449E',800:'#22387D',900:'#1A2A5B',950:'#0E1733' },
-        green: { 50:'#EAFBF1',100:'#CFF5DE',200:'#A0EABE',300:'#6BDC9A',400:'#45D17E',500:'#2BC86A',600:'#1FA857',700:'#188646',800:'#12673A',900:'#0E4A2A',950:'#062615' },
-        coral: { 50:'#FFF1EE',100:'#FFDFD8',200:'#FFBFB1',300:'#FF9883',400:'#FF7559',500:'#FF5A3C',600:'#E5432A',700:'#BA3421',800:'#8C2A1D',900:'#5E1E16',950:'#320E09' },
-        /* Grape: Premium only (the pronunciation score's tag). */
-        grape: { 50:'#F4F0FF',100:'#E8DFFF',200:'#D2C0FF',300:'#B497FF',400:'#9670FA',500:'#7C4FF0',600:'#6838D6',700:'#5329AE',800:'#3F2085',900:'#2C175C',950:'#1A0D38' },
-        sun:   { 50:'#FFFBEA',100:'#FFF4C5',200:'#FFE88A',300:'#FFD84A',400:'#FFC81F',500:'#FFB800',600:'#E09A00',700:'#B47800',800:'#875A06',900:'#5C3E08',950:'#301F03' },
-        mark:  { everyday:'#2F9BF4', ielts:'#F0458A', toeic:'#FF8A1F', business:'#14B8A6' },
-      },
-      keyframes: {
-        bob: { '50%': { transform: 'translateY(-8px)' } },
-      },
-      animation: {
-        bob: 'bob 5s ease-in-out infinite',
-      },
-    },
-  },
-};
-</script>
-
-<style type="text/tailwindcss">
-@layer base {
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-white text-ink-950 font-sans text-[17px] leading-[1.45] antialiased overflow-x-hidden; }
-  :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-500 rounded-lg; }
-  /* Tight display tracking suits Latin type only. */
-  :is(:lang(hi), :lang(ja), :lang(ko), :lang(zh-Hans), :lang(zh-Hant), :lang(th), :lang(ar)) .display { letter-spacing: 0; }
-}
-@layer components {
-  .wrap { @apply mx-auto w-[min(1120px,calc(100%-40px))]; }
-  .display { @apply font-extrabold tracking-[-.035em] leading-[1.06]; }
-  .h2 { @apply display text-[clamp(34px,4.4vw,52px)]; }
-  .h3 { @apply display text-[clamp(28px,3.4vw,40px)] leading-[1.1]; }
-  .lead { @apply text-[19px] text-ink-500; }
-  .card { @apply rounded-[20px] bg-white shadow-[inset_0_0_0_2px_theme(colors.ink.200)]; }
-
-  /* Buttons: 50pt capsules on a depth edge (DESIGN_SYSTEM §5.1) */
-  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[50px] px-6 mb-1 rounded-full bg-ink-800 text-white font-bold text-base no-underline shadow-[0_4px_0_theme(colors.ink.950)] transition active:translate-y-1 active:shadow-none; }
-  .store { @apply btn justify-start gap-2.5 min-w-[188px] px-[22px] text-start leading-[1.1]; }
-  .store-apple { @apply bg-ink-950 text-white shadow-[0_4px_0_#000]; }
-  .store-google { @apply bg-white text-ink-950 shadow-[inset_0_0_0_2px_theme(colors.ink.200),0_4px_0_theme(colors.ink.300)]; }
-  .store svg { @apply w-[26px] h-[26px] flex-none; }
-  .store small { @apply block text-[11px] font-semibold opacity-80; }
-  .store b { @apply text-[19px]; }
-
-  .how-art { @apply relative grid h-[168px] place-items-center rounded-2xl; }
-  .how-art span { @apply absolute start-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-blue-500 font-extrabold text-white; }
-  .how-art img { @apply h-[128px] w-[150px] object-contain sm:max-lg:mt-7 sm:max-lg:h-[104px] sm:max-lg:w-[108px]; }
-
-  .chip { @apply inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full bg-white text-sm font-semibold shadow-[inset_0_0_0_2px_theme(colors.ink.200)]; }
-  .chip svg { @apply w-4 h-4 text-blue-500; }
-  .chip-on { @apply bg-blue-50 text-blue-700 shadow-[inset_0_0_0_2px_theme(colors.blue.500)]; }
-  .tag { @apply flex-none whitespace-nowrap rounded-full px-[9px] py-1 text-xs font-bold; }
-  .check { @apply flex gap-3 items-start; }
-  .check > svg { @apply w-[26px] h-[26px] flex-none p-[5px] rounded-full bg-blue-50 text-blue-600; }
-
-  /* App screen option tile (ChoiceOptionFace) */
-  .opt { @apply grid min-h-[60px] place-items-center rounded-2xl border-2 px-4 py-3 text-center text-[22px] leading-tight; }
-  .opt-ok { @apply border-green-500 bg-green-50 text-green-800 shadow-[0_3px_0_theme(colors.green.200)]; }
-  .opt-off { @apply border-ink-200 bg-white text-ink-400 shadow-[0_3px_0_theme(colors.ink.200)]; }
-
-  /* Hero demo (heroDemo below): the app's tiles and the labels under the phone */
-  .cap { @apply grid gap-1.5 text-start; }
-  .cap-seg { @apply block h-1.5 overflow-hidden rounded-full bg-ink-200; }
-  .cap-seg i { @apply block h-full w-full origin-left bg-blue-500 rtl:origin-right; transform: scaleX(0); }
-  .cap-name { @apply truncate text-[13px] font-bold text-ink-400 transition-colors; }
-  .cap.on .cap-name { @apply text-ink-950; }
-
-
-  /* One frame for every product demo, so the page reads as one surface. */
-  .panel { @apply rounded-[32px] bg-ink-50 p-6 shadow-[inset_0_0_0_1.5px_theme(colors.ink.100)] sm:p-9; }
-
-  /* Why Syll cards */
-  .dcard { @apply panel flex flex-col p-8 sm:p-8; }
-  .dcard h3 { @apply text-[22px] font-extrabold tracking-[-.6px] leading-tight text-ink-950 mb-2; }
-  .dcard > p { @apply text-[15px] text-ink-500 mb-6; }
-  .dic { @apply grid place-items-center w-11 h-11 mb-[18px] rounded-[14px] text-white; }
-  .dic svg { @apply w-[22px] h-[22px]; }
-  .ex { @apply mt-auto grid gap-2.5 rounded-[20px] bg-white p-4 text-ink-600; }
-  .ex-row { @apply flex items-center justify-between gap-2.5 text-[15px]; }
-  .ex-row b { @apply font-bold text-ink-950; }
-
-  .faq summary { @apply flex cursor-pointer list-none justify-between gap-4 py-[22px] text-[19px] font-bold tracking-[-.3px]; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary svg { @apply w-5 h-5 mt-[3px] flex-none text-ink-500 transition-transform; }
-  .faq details[open] summary svg { @apply rotate-180; }
-  .faq details p { @apply pb-[22px] text-ink-500; }
-
-  .wl-row { @apply flex gap-3 max-sm:flex-col; }
-  .wl-input { @apply h-[50px] min-w-0 flex-1 max-sm:flex-none rounded-full bg-white px-[22px] text-[17px] text-ink-950 outline-none shadow-[inset_0_0_0_2px_theme(colors.ink.200)] placeholder:text-ink-400 focus:shadow-[inset_0_0_0_2px_theme(colors.blue.500)]; }
-  .wl-input[aria-invalid="true"] { @apply shadow-[inset_0_0_0_2px_theme(colors.coral.500)]; }
-  .wl-note { @apply mt-3 text-[15px] text-ink-500; }
-  .wl-msg { @apply mt-2 text-[15px] font-semibold text-coral-600; }
-  .wl-msg:empty { @apply hidden; }
-  .wl-done:not([hidden]) { @apply flex items-start gap-3 rounded-[20px] bg-white p-5 text-start text-ink-950 shadow-[inset_0_0_0_2px_theme(colors.ink.200)]; }
-  .wl-done-icon { @apply flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green-500 text-white; }
-  .wl-done-icon svg { @apply h-5 w-5; }
-  .wl-again { @apply mt-1 text-[15px] font-semibold text-blue-600 underline underline-offset-2; }
-  .wl-dark .wl-msg { @apply text-white; }
-  .wl-dark .wl-note { @apply text-white/80; }
-}
-</style>
 
 <style>
 /* What utilities can't express: highlight, hero wash, SVG chart, score ring, stamps, Rive host, entrance. */
@@ -339,6 +231,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
   #pzBoard.won .pz-full { opacity: 1; }
 }
 </style>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
@@ -392,7 +285,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
 <header class="hero-bg pb-[72px] pt-8 lg:pb-[88px] lg:pt-14">
   <div class="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
     <div>
-      <h1 class="display isolate mb-5 leading-[1.16] text-[clamp(46px,6.4vw,76px)]" data-i18n-html="hero.h1">Learn the right words.<br><span class="hl">Make them stick.</span></h1>
+      <h1 class="display isolate mb-5 leading-[1.16] text-[clamp(46px,6.4vw,76px)]"><span class="mb-3 block text-base font-bold leading-snug tracking-normal text-blue-600 sm:text-lg" data-i18n="hero.kicker">English vocabulary app</span><span class="block" data-i18n-html="hero.h1">Learn the right words.<br><span class="hl">Make them stick.</span></span></h1>
       <p class="lead max-w-[32em] !text-ink-600" data-i18n="hero.lead">English words through short, lively exercises, each one back right before you’d forget it. A few minutes a day.</p>
       <div class="mt-8 flex flex-wrap gap-3" data-only="live">
         <a class="store store-apple" href="#" aria-label="App Store" data-store="apple" data-place="hero"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small data-i18n="store.apple">Download on the</small><b>App Store</b></span></a>
@@ -663,7 +556,6 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
       <details><summary><span data-i18n="q2">I tend to give up. What if I miss a few days?</span><svg><use href="#i-chev"/></svg></summary><p data-i18n="a2">Your progress stays. Words waiting for review are spread over your next lessons, so you never have to catch up on everything in one day.</p></details>
       <details><summary><span data-i18n="q3">I’m a beginner, or I already know a lot of words. Is it for me?</span><svg><use href="#i-chev"/></svg></summary><p data-i18n="a3">Yes. Syll has words from A1 to C2, and a short test helps you start in the right place. See a word you already know? Tap “I know this word” to skip it.</p></details>
       <details><summary><span data-i18n="q4">I’m preparing for IELTS or TOEIC. Is it useful?</span><svg><use href="#i-chev"/></svg></summary><p data-i18n="a4">Yes, each exam has its own collection. Syll takes care of the vocabulary. It doesn’t replace practice tests, so use it alongside them every day.</p></details>
-      <details><summary><span data-i18n="q5">Can I learn without limits?</span><svg><use href="#i-chev"/></svg></summary><p data-i18n="a5">Yes, with Premium, right in the app: unlimited new words, every collection, pronunciation scores and no ads. It’s monthly or yearly, renews automatically, and you can cancel anytime. If you cancel, you keep your progress.</p></details>
     </div>
   </div>
 </section>
@@ -707,7 +599,8 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
   const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 
   /* =========================================================
-     Language: ?lang= → saved choice → browser languages → English.
+     Language: /<lang>/ pages are fixed to theirs; the root is saved choice → browser languages → English.
+     Old ?lang= links move to the language's own URL.
      Strings live in index-i18n.js; English is the base every language falls back to.
      ========================================================= */
   const { LANGS, STRINGS, DEMO, CATALOG } = window.SYLL_I18N;
@@ -720,9 +613,22 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
     if (t === 'in' || t.startsWith('in-')) return 'id';
     return codes.find(c => c.toLowerCase() === t.split('-')[0]) || null;
   }
+  const pageLang = document.documentElement.dataset.pageLang; // set by scripts/build.mjs
+  const served = location.protocol !== 'file:';
+  function urlFor(code) {
+    const url = new URL(`${pageLang ? '../' : './'}${code === 'en' ? '' : `${code.toLowerCase()}/`}`, location.href);
+    url.search = location.search;
+    url.searchParams.delete('lang');
+    url.hash = location.hash;
+    return url.href;
+  }
   function detect() {
     const fromUrl = match(new URLSearchParams(location.search).get('lang'));
-    if (fromUrl) return fromUrl;
+    if (fromUrl) {
+      if (served && fromUrl !== (pageLang || 'en')) location.replace(urlFor(fromUrl));
+      return fromUrl;
+    }
+    if (pageLang) return pageLang;
     try { const saved = localStorage.getItem('syll-lang'); if (codes.includes(saved)) return saved; } catch (e) { /* storage blocked */ }
     for (const l of navigator.languages || [navigator.language]) { const m = match(l); if (m) return m; }
     return 'en';
@@ -737,9 +643,6 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
     document.documentElement.dir = LANGS.find(l => l.code === code).rtl ? 'rtl' : 'ltr';
     document.title = t('title');
     $('meta[name="description"]').content = t('desc');
-    let canon = $('link[rel="canonical"]');
-    if (!canon) { canon = el('link'); canon.rel = 'canonical'; document.head.append(canon); }
-    canon.href = code === 'en' ? 'https://syll.me/' : `https://syll.me/?lang=${code}`;
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n, { n: n.dataset.n }); });
     document.querySelectorAll('[data-i18n-html]').forEach(n => { n.innerHTML = t(n.dataset.i18nHtml); });
     document.querySelectorAll('[data-i18n-aria]').forEach(n => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
@@ -750,7 +653,9 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
   LANGS.forEach(l => { const o = el('option'); o.value = l.code; o.textContent = l.name; o.lang = l.code; sel.append(o); });
   sel.addEventListener('change', () => {
     try { localStorage.setItem('syll-lang', sel.value); } catch (e) { /* storage blocked */ }
-    applyLang(sel.value);
+    // A language page (or leaving the root for one) is its own URL; the root's English renders in place.
+    if (served && (pageLang || sel.value !== 'en')) location.assign(urlFor(sel.value));
+    else applyLang(sel.value);
   });
 
   /* =========================================================
@@ -840,7 +745,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
               id="wl-email-${i}" data-i18n-aria="wl.email" data-i18n-ph="wl.placeholder" aria-describedby="wl-msg-${i}">
             <button class="btn !mb-0 shrink-0" type="submit" data-i18n="wl.submit"></button>
           </div>
-          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-px w-px opacity-0">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
           <p class="wl-msg" id="wl-msg-${i}" role="alert"></p>
           <p class="wl-note" data-i18n="wl.note"></p>
         </form>
