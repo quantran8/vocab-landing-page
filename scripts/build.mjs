@@ -1,4 +1,5 @@
 // Writes /<lang>/index.html for every non-English language, and sitemap.xml, from index.html + index-i18n.js.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { parse } from 'parse5';
@@ -12,7 +13,13 @@ vm.runInNewContext(read('index-i18n.js'), sandbox);
 const { LANGS, STRINGS } = sandbox.window.SYLL_I18N;
 const urlOf = code => (code === 'en' ? SITE : `${SITE}${code.toLowerCase()}/`);
 
-const source = read('index.html');
+// Cloudflare and browsers keep CSS and JS for hours: a content hash in the URL makes a deploy take effect at once.
+const hash = f => createHash('sha256').update(read(f)).digest('hex').slice(0, 8);
+let source = read('index.html');
+for (const file of ['assets/styles.css', 'index-i18n.js']) {
+  source = source.replace(new RegExp(`"${file.replaceAll('.', '\\.')}(\\?v=\\w+)?"`), `"${file}?v=${hash(file)}"`);
+}
+writeFileSync(new URL('index.html', root), source);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function* elements(node) {
