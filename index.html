@@ -17,13 +17,14 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <script>
-/* Landing config, see docs/landing.md. Edit here, nowhere else.
+/* Landing config, see README.md. Edit here, nowhere else.
    prelaunch: an email waitlist instead of the store buttons (?prelaunch=1 / ?prelaunch=0 previews the other mode).
+   waitlist: the waitlist's own Supabase project (URL + anon key, both public by design; setup in supabase/waitlist.sql).
    analytics: Plausible; domain = the site's name in Plausible, '' = this page's host; enabled: false sends nothing.
    stores: the real store links; UTM tags are passed on to them. */
 window.SYLL_LANDING = {
   prelaunch: true,
-  waitlistUrl: 'https://moneytogether.dpdns.org/service/vocab/v1/public/waitlist',
+  waitlist: { supabaseUrl: 'https://upnaxiuzrarownbquael.supabase.co', anonKey: 'sb_publishable_7pKrCN0JGu-1UXozV4eeow_C-D3iyKj' },
   analytics: { enabled: true, domain: '' },
   stores: { apple: '', appleProviderToken: '', google: '' },
 };
@@ -814,9 +815,11 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
         busy = true; button.disabled = true; button.textContent = t('wl.sending'); setMsg(null);
         let reason = 'network';
         try {
-          const res = await fetch(CFG.waitlistUrl, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, locale: lang, utm: attribution.utm, referrer: attribution.referrer, website: form.website.value || undefined }),
+          const { supabaseUrl, anonKey } = CFG.waitlist || {};
+          const res = await fetch(`${supabaseUrl.replace(/\/+$/, '')}/rest/v1/rpc/join_waitlist`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+            body: JSON.stringify({ p_email: email, p_locale: lang, p_utm: attribution.utm, p_referrer: attribution.referrer ?? null, p_website: form.website.value || null }),
           });
           reason = res.ok ? null : res.status === 429 ? 'rate' : res.status === 400 ? 'invalid' : 'network';
         } catch (err) { /* offline or blocked */ }
