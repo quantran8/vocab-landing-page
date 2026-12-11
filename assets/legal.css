@@ -1,0 +1,33 @@
+:root { --ink-950:#131217; --ink-700:#4A4A54; --ink-500:#80808C; --ink-200:#E2E2E7; --ink-100:#EFEFF2; --ink-50:#F7F7F9; --blue-500:#3E68DB; --blue-600:#3053C2; --sun-100:#FFF4C5; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink-950); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue-600); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; border-radius: 6px; }
+.wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+
+header { border-bottom: 1.5px solid var(--ink-100); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--ink-950); text-decoration: none; font-size: 20px; font-weight: 800; letter-spacing: -.6px; }
+.brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 0 0 1px var(--ink-200); }
+.langs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ink-50); }
+.langs button { border: 0; background: none; min-height: 34px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink-500); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: #fff; color: var(--ink-950); box-shadow: 0 0 0 1.5px var(--ink-200); }
+
+main { padding: 56px 0 80px; }
+h1 { margin: 0 0 8px; font-size: clamp(34px, 5vw, 48px); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; }
+.updated { margin: 0 0 32px; color: var(--ink-500); font-size: 15px; }
+h2 { margin: 44px 0 12px; font-size: 24px; font-weight: 800; letter-spacing: -.5px; line-height: 1.25; }
+h3 { margin: 28px 0 8px; font-size: 18px; font-weight: 700; }
+p, ul { margin: 0 0 14px; }
+ul { padding-inline-start: 22px; }
+li { margin-bottom: 6px; }
+.summary { padding: 20px 24px; border-radius: 20px; background: var(--ink-50); }
+.summary ul { margin: 0; }
+.todo { padding: 0 4px; border-radius: 4px; background: var(--sun-100); }
+article[hidden] { display: none; }
+
+footer { border-top: 1.5px solid var(--ink-100); padding: 32px 0 48px; color: var(--ink-500); font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: var(--ink-950); }

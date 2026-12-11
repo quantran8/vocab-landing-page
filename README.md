@@ -44,3 +44,29 @@ Hosted on GitHub Pages from `main` (root folder, no build; `.nojekyll` serves th
 | `waitlist_error` | signup refused or failed | `place`, `reason` (`invalid`, `rate`, `network`) |
 | `store_click` | a store button | `store`, `place` (`hero`, `mid`, `final`) |
 | `language_change` | language picker | `to` |
+
+## Privacy and Terms
+
+- `privacy.html` and `terms.html`, English and Vietnamese on one page (`assets/legal.js` picks by `?lang=`, then the landing's saved `syll-lang`, then the browser; English is the binding version). Shared styles: `assets/legal.css`.
+- Placeholders marked `[LEGAL ENTITY NAME]`, `[ADDRESS, COUNTRY]`, `[COUNTRY]` (highlighted yellow on the page) must be filled before launch.
+- Written for users: the privacy policy names kinds of providers, not vendors. Only Google AdMob is named (AdMob's policy requires it), plus Apple/Google for sign-in and payments.
+- Providers behind those kinds, for answering data requests and store privacy forms: Supabase (auth, database, waitlist), Oracle Cloud and Cloudflare R2 (hosting, audio), Azure Speech (pronunciation), Anthropic and ElevenLabs (words users add), PostHog EU (website analytics).
+- A new kind of data or provider (a new SDK, analytics in the app, a change to the waitlist) means updating both languages and the date at the top.
+
+## SEO
+
+- One page, 12 languages: each language is indexed at `https://syll.me/?lang=<code>` (English at `https://syll.me/`). `applyLang()` sets `<link rel="canonical">` to the current language's URL; the `hreflang` alternates in `<head>` and `sitemap.xml` list every language. A new language in `LANGS` means adding it to both.
+- `title` in `index-i18n.js` leads with the keyword for "English vocabulary app" in that language, then the tagline. Keep the brand first and the keyword in the first ~40 characters.
+- Structured data (JSON-LD in `<head>`): WebSite, Organization, SoftwareApplication. Add `aggregateRating` and the store URLs once the app is live.
+- `robots.txt` points to `sitemap.xml`. After a deploy, submit the sitemap in Google Search Console (domain property `syll.me`).
+
+Target keywords, by language (the page copy and titles carry the first one; the rest belong in headings, FAQ and future content pages):
+
+| Language | Main | Secondary |
+|---|---|---|
+| en | english vocabulary app | vocabulary builder app, learn english vocabulary, spaced repetition vocabulary, IELTS vocabulary app, TOEIC vocabulary app |
+| vi | app học từ vựng tiếng Anh | học từ vựng tiếng Anh mỗi ngày, ứng dụng học từ vựng, từ vựng IELTS, từ vựng TOEIC, học từ vựng không quên |
+| es / pt-BR | app de vocabulario en inglés / app de vocabulário em inglês | aprender vocabulario en inglés, vocabulário inglês |
+| ja / ko | 英単語アプリ / 영어 단어 앱 | 英単語 覚え方, TOEIC 単語 / 영어 단어 암기, 토익 단어 |
+| zh-Hans / zh-Hant | 英语单词 App / 英文單字 App | 背单词, 雅思词汇 / 背單字, 多益單字 |
+| hi, th, ar, id | "English vocabulary app" in that language | IELTS / TOEIC vocabulary |

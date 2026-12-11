@@ -19,7 +19,7 @@ window.SYLL_I18N = {
 
   STRINGS: {
     en: {
-      title: 'Syll — Learn the right words. Make them stick.',
+      title: 'Syll — English Vocabulary App: Learn Words That Stick',
       desc: 'Syll is an English vocabulary app: a few minutes a day, the words you need, reviewed before you forget, and spoken out loud. Free on iPhone and Android.',
       'nav.how': 'How it works', 'nav.diff': 'Why Syll', 'nav.faq': 'FAQ', 'nav.cta': 'Get it free', 'lang.label': 'Language',
       'hero.h1': 'Learn the right words.<br><span class="hl">Make them stick.</span>',
@@ -70,7 +70,7 @@ window.SYLL_I18N = {
     },
 
     vi: {
-      title: 'Syll — Học đúng từ. Nhớ thật lâu.',
+      title: 'Syll — App học từ vựng tiếng Anh: Học đúng từ, nhớ thật lâu',
       desc: 'Syll là app học từ vựng tiếng Anh: vài phút mỗi ngày, đúng từ bạn cần, ôn trước khi quên và nói được. Miễn phí trên iPhone và Android.',
       'nav.how': 'Học thế nào', 'nav.diff': 'Vì sao chọn Syll', 'nav.faq': 'Hỏi đáp', 'nav.cta': 'Tải miễn phí', 'lang.label': 'Ngôn ngữ',
       'hero.h1': 'Học đúng từ.<br><span class="hl">Nhớ thật lâu.</span>',
@@ -121,7 +121,7 @@ window.SYLL_I18N = {
     },
 
     hi: {
-      title: 'Syll — सही शब्द सीखें। देर तक याद रखें।',
+      title: 'Syll — अंग्रेज़ी शब्दावली ऐप: सही शब्द सीखें, देर तक याद रखें',
       desc: 'Syll अंग्रेज़ी शब्दावली का ऐप है: रोज़ कुछ मिनट, आपके काम के शब्द, भूलने से पहले दोहराव, और बोलने का अभ्यास। iPhone और Android पर मुफ़्त।',
       'nav.how': 'कैसे सीखें', 'nav.diff': 'Syll क्यों', 'nav.faq': 'सवाल-जवाब', 'nav.cta': 'मुफ़्त पाएँ', 'lang.label': 'भाषा',
       'hero.h1': 'सही शब्द सीखें।<br><span class="hl">देर तक याद रखें।</span>',
@@ -172,7 +172,7 @@ window.SYLL_I18N = {
     },
 
     es: {
-      title: 'Syll — Aprende las palabras correctas. Que no se te olviden.',
+      title: 'Syll — App de vocabulario en inglés: palabras que no se olvidan',
       desc: 'Syll es una app de vocabulario en inglés: unos minutos al día, las palabras que necesitas, repasadas antes de olvidarlas y dichas en voz alta. Gratis en iPhone y Android.',
       'nav.how': 'Cómo funciona', 'nav.diff': 'Por qué Syll', 'nav.faq': 'Preguntas', 'nav.cta': 'Descárgala gratis', 'lang.label': 'Idioma',
       'hero.h1': 'Aprende las palabras correctas.<br><span class="hl">Que no se te olviden.</span>',
@@ -223,7 +223,7 @@ window.SYLL_I18N = {
     },
 
     ja: {
-      title: 'Syll — 必要な単語を、長く覚える。',
+      title: 'Syll — 英単語アプリ｜必要な単語を、長く覚える',
       desc: 'Syll は英単語アプリ。1日数分で必要な単語を学び、忘れる前に復習し、声に出して使えるように。iPhone・Android で無料。',
       'nav.how': '学び方', 'nav.diff': 'Syll が選ばれる理由', 'nav.faq': 'よくある質問', 'nav.cta': '無料で始める', 'lang.label': '言語',
       'hero.h1': '必要な単語を。<br><span class="hl">長く覚える。</span>',
@@ -274,7 +274,7 @@ window.SYLL_I18N = {
     },
 
     'pt-BR': {
-      title: 'Syll — Aprenda as palavras certas. E não esqueça mais.',
+      title: 'Syll — App de vocabulário em inglês: palavras que você não esquece',
       desc: 'Syll é um app de vocabulário em inglês: poucos minutos por dia, as palavras que você precisa, revisadas antes de esquecer e ditas em voz alta. Grátis no iPhone e no Android.',
       'nav.how': 'Como funciona', 'nav.diff': 'Por que o Syll', 'nav.faq': 'Perguntas', 'nav.cta': 'Baixe grátis', 'lang.label': 'Idioma',
       'hero.h1': 'Aprenda as palavras certas.<br><span class="hl">E não esqueça mais.</span>',
@@ -325,7 +325,7 @@ window.SYLL_I18N = {
     },
 
     ko: {
-      title: 'Syll — 필요한 단어를, 오래 기억하세요.',
+      title: 'Syll — 영어 단어 앱 | 필요한 단어를 오래 기억하세요',
       desc: 'Syll은 영어 단어 앱입니다. 하루 몇 분, 필요한 단어를 잊기 전에 복습하고 소리 내어 말해 보세요. iPhone과 Android에서 무료.',
       'nav.how': '학습 방법', 'nav.diff': 'Syll을 선택하는 이유', 'nav.faq': '자주 묻는 질문', 'nav.cta': '무료로 받기', 'lang.label': '언어',
       'hero.h1': '필요한 단어를.<br><span class="hl">오래 기억하세요.</span>',
@@ -376,7 +376,7 @@ window.SYLL_I18N = {
     },
 
     'zh-Hant': {
-      title: 'Syll — 學對單字，牢牢記住。',
+      title: 'Syll — 英文單字 App｜學對單字，牢牢記住',
       desc: 'Syll 是英文單字 App：每天幾分鐘，學你需要的單字，忘記前複習，並開口說出來。iPhone 與 Android 免費使用。',
       'nav.how': '怎麼學', 'nav.diff': '為什麼選 Syll', 'nav.faq': '常見問題', 'nav.cta': '免費下載', 'lang.label': '語言',
       'hero.h1': '學對單字。<br><span class="hl">牢牢記住。</span>',
@@ -427,7 +427,7 @@ window.SYLL_I18N = {
     },
 
     'zh-Hans': {
-      title: 'Syll — 学对单词，牢牢记住。',
+      title: 'Syll — 英语单词 App｜学对单词，牢牢记住',
       desc: 'Syll 是一款英语单词 App：每天几分钟，学你需要的单词，在忘记前复习，还能开口说出来。iPhone 和 Android 免费使用。',
       'nav.how': '怎么学', 'nav.diff': '为什么选 Syll', 'nav.faq': '常见问题', 'nav.cta': '免费下载', 'lang.label': '语言',
       'hero.h1': '学对单词。<br><span class="hl">牢牢记住。</span>',
@@ -476,7 +476,7 @@ window.SYLL_I18N = {
       'b5.h': '回顾一整年的单词。', 'b5.p': '每年 12 月，用几页重温你的一年。', 'b5.c1': '每个单词、主题、学习天数和成就，全都帮你算好', 'b5.c2': '那个总是忘记、最后终于记住的单词', 'b5.c3': '用你学过的单词织成的邮票组，随时分享', 'yr.aria': '示例：用一位学习者当年学过的单词做成的 2027 年邮票组', 'yr.set': 'Syll · {n} 年邮票组', 'yr.new': '新单词', 'yr.days': '学习天数', 'yr.topic': '第一名主题', 'yr.spoken': '说过的单词', 'yr.pics': '画作', 'yr.comeback': '逆袭的单词', 'yr.travel': '旅行',
     },
     th: {
-      title: 'Syll — เรียนคำที่ใช่ จำได้นาน',
+      title: 'Syll — แอปคำศัพท์ภาษาอังกฤษ เรียนคำที่ใช่ จำได้นาน',
       desc: 'Syll คือแอปคำศัพท์ภาษาอังกฤษ วันละไม่กี่นาที ได้คำที่ต้องใช้ ทบทวนก่อนลืม และพูดออกมาได้ ใช้ฟรีบน iPhone และ Android',
       'nav.how': 'เรียนอย่างไร', 'nav.diff': 'ทำไมต้อง Syll', 'nav.faq': 'ถามตอบ', 'nav.cta': 'ดาวน์โหลดฟรี', 'lang.label': 'ภาษา',
       'hero.h1': 'เรียนคำที่ใช่<br><span class="hl">จำได้นาน</span>',
@@ -527,7 +527,7 @@ window.SYLL_I18N = {
     },
 
     ar: {
-      title: 'Syll — تعلّم الكلمات الصحيحة. وتذكّرها طويلًا.',
+      title: 'Syll — تطبيق مفردات اللغة الإنجليزية: تعلّم الكلمات وتذكّرها طويلًا',
       desc: 'Syll تطبيق لمفردات اللغة الإنجليزية: دقائق قليلة يوميًا، الكلمات التي تحتاجها، مراجعة قبل النسيان، ونطق بصوت عالٍ. مجاني على iPhone وAndroid.',
       'nav.how': 'كيف تتعلّم', 'nav.diff': 'لماذا Syll', 'nav.faq': 'أسئلة وأجوبة', 'nav.cta': 'حمّله مجانًا', 'lang.label': 'اللغة',
       'hero.h1': 'تعلّم الكلمات الصحيحة.<br><span class="hl">وتذكّرها طويلًا.</span>',
@@ -578,7 +578,7 @@ window.SYLL_I18N = {
     },
 
     id: {
-      title: 'Syll — Pelajari kata yang tepat. Ingat lebih lama.',
+      title: 'Syll — Aplikasi kosakata bahasa Inggris: ingat lebih lama',
       desc: 'Syll adalah aplikasi kosakata bahasa Inggris: beberapa menit sehari, kata yang kamu butuhkan, diulang sebelum lupa, dan diucapkan. Gratis di iPhone dan Android.',
       'nav.how': 'Cara belajar', 'nav.diff': 'Kenapa Syll', 'nav.faq': 'Tanya jawab', 'nav.cta': 'Unduh gratis', 'lang.label': 'Bahasa',
       'hero.h1': 'Pelajari kata yang tepat.<br><span class="hl">Ingat lebih lama.</span>',
