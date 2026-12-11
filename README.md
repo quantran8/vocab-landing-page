@@ -30,10 +30,11 @@ Hosted on GitHub Pages from `main` (root folder, no build; `.nojekyll` serves th
 - Live mode passes them to the stores: Google Play as the install `referrer`, the App Store as `ct` (campaign) when `stores.appleProviderToken` is set.
 - Tag links as `?utm_source=facebook&utm_medium=paid_social&utm_campaign=prelaunch_vn`; keep values lowercase with `_`.
 
-## Analytics (Plausible)
+## Analytics (PostHog)
 
-- `analytics.enabled` turns it on; `analytics.domain` is the site's name in Plausible (empty = the page's host). Cookieless, so no consent banner. Localhost is not counted.
-- Page views, sources and UTM come from Plausible itself. To see the events below, add each name as a **custom event goal** in the Plausible site settings, and the props (`place`, `reason`, `store`, `to`, `lang`, `mode`) as **custom properties**. Events, each with `lang` and `mode`:
+- PostHog is shared with the app, so landing and product data live in one place. `analytics.key` is the project API key (Project settings → Project API key; public by design, empty = nothing sent); `analytics.host` is the project's region, `https://us.i.posthog.com` or `https://eu.i.posthog.com`. Localhost and `file:` are not counted.
+- No consent banner: `persistence: 'memory'` keeps the anonymous id in memory only, with no cookie or `localStorage`, so each page load counts as a new visitor and unique-visitor numbers run high. Autocapture and session recording are off; turning recording on needs a consent banner first.
+- `$pageview` is captured automatically, with UTM tags and referrer from the URL; `lang` and `mode` are registered on every event. Events need no setup in PostHog; build the funnel `$pageview` → `waitlist_start` → `waitlist_join` in Product analytics. Events:
 
 | Event | When | Props |
 |---|---|---|

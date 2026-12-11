@@ -20,12 +20,12 @@
 /* Landing config, see README.md. Edit here, nowhere else.
    prelaunch: an email waitlist instead of the store buttons (?prelaunch=1 / ?prelaunch=0 previews the other mode).
    waitlist: the waitlist's own Supabase project (URL + anon key, both public by design; setup in supabase/waitlist.sql).
-   analytics: Plausible; domain = the site's name in Plausible, '' = this page's host; enabled: false sends nothing.
+   analytics: PostHog; key = the project API key (public by design), '' sends nothing; host = the project's region (us or eu).
    stores: the real store links; UTM tags are passed on to them. */
 window.SYLL_LANDING = {
   prelaunch: true,
   waitlist: { supabaseUrl: 'https://upnaxiuzrarownbquael.supabase.co', anonKey: 'sb_publishable_7pKrCN0JGu-1UXozV4eeow_C-D3iyKj' },
-  analytics: { enabled: true, domain: '' },
+  analytics: { key: 'phc_ysVhyyzyHYhMKXHf2uuDB8UtDy52nHhGH2pB6HZd6PLk', host: 'https://eu.i.posthog.com' },
   stores: { apple: '', appleProviderToken: '', google: '' },
 };
 (() => {
@@ -737,16 +737,27 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
     return fresh;
   })();
 
-  // Analytics: Plausible (cookieless, no consent banner). It reads UTM tags from the URL itself; ignores localhost.
+  // Analytics: PostHog, memory persistence (no cookies or storage, so no consent banner). See README.md.
   const analytics = CFG.analytics || {};
-  if (analytics.enabled) {
-    window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
-    const script = el('script'); script.defer = true; script.src = 'https://plausible.io/js/script.js';
-    script.dataset.domain = analytics.domain || location.hostname;
+  const mode = CFG.prelaunch ? 'prelaunch' : 'live';
+  const analyticsOn = !!analytics.key && location.protocol !== 'file:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (analyticsOn) {
+    // The official snippet's stub, trimmed: array.js replays _i (init) and the queued calls once loaded.
+    const ph = window.posthog = [];
+    ph._i = [[analytics.key, {
+      api_host: analytics.host, persistence: 'memory', person_profiles: 'identified_only',
+      autocapture: false, disable_session_recording: true,
+    }]];
+    ph.people = [];
+    ph.__SV = 1;
+    ['capture', 'register'].forEach(fn => { ph[fn] = (...args) => ph.push([fn, ...args]); });
+    ph.register({ lang, mode });
+    const script = el('script'); script.async = true; script.crossOrigin = 'anonymous';
+    script.src = `${analytics.host.replace('.i.posthog.com', '-assets.i.posthog.com')}/static/array.js`;
     document.head.append(script);
   }
   const track = (name, props = {}) => {
-    if (analytics.enabled) window.plausible(name, { props: { ...props, lang, mode: CFG.prelaunch ? 'prelaunch' : 'live' } });
+    if (analyticsOn) window.posthog.capture(name, { ...props, lang, mode });
   };
   sel.addEventListener('change', () => track('language_change', { to: sel.value }));
   document.querySelectorAll('[data-track="cta_click"]').forEach(a => a.addEventListener('click', () => track('cta_click', { place: 'nav' })));
