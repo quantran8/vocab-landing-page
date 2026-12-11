@@ -69,7 +69,7 @@ tailwind.config = {
   body { @apply bg-white text-ink-950 font-sans text-[17px] leading-[1.45] antialiased overflow-x-hidden; }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-500 rounded-lg; }
   /* Tight display tracking suits Latin type only. */
-  :is(:lang(hi), :lang(ja), :lang(ko), :lang(zh-Hant), :lang(th), :lang(ar)) .display { letter-spacing: 0; }
+  :is(:lang(hi), :lang(ja), :lang(ko), :lang(zh-Hans), :lang(zh-Hant), :lang(th), :lang(ar)) .display { letter-spacing: 0; }
 }
 @layer components {
   .wrap { @apply mx-auto w-[min(1120px,calc(100%-40px))]; }
@@ -677,7 +677,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
   function match(tag) {
     if (!tag) return null;
     const t = tag.toLowerCase();
-    if (t.startsWith('zh')) return /hant|tw|hk|mo/.test(t) ? 'zh-Hant' : null;
+    if (t === 'zh' || t.startsWith('zh-')) return /hant|tw|hk|mo/.test(t) ? 'zh-Hant' : 'zh-Hans';
     if (t.startsWith('pt')) return 'pt-BR';
     if (t === 'in' || t.startsWith('in-')) return 'id';
     return codes.find(c => c.toLowerCase() === t.split('-')[0]) || null;

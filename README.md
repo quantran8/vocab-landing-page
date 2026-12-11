@@ -1,6 +1,6 @@
 # Landing page
 
-Static page: `index.html` (+ `index-i18n.js`, 11 languages, English fallback). All settings sit in `window.SYLL_LANDING` in the page's `<head>`.
+Static page: `index.html` (+ `index-i18n.js`, 12 languages, English fallback; Chinese: `zh-Hans` for zh, zh-CN, zh-SG, zh-Hans, `zh-Hant` for zh-TW, zh-HK, zh-MO, zh-Hant). All settings sit in `window.SYLL_LANDING` in the page's `<head>`.
 
 Hosted on GitHub Pages from `main` (root folder, no build; `.nojekyll` serves the files as they are). Paths the comments name outside this repo (`Syll/…`, `design/…`, `Localizable.xcstrings`) are in the iOS app repo; `modules/…`, `content/…` and `content-pipeline/…` are in the backend repo.
 
