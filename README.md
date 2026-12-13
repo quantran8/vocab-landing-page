@@ -24,7 +24,7 @@ After changing `index.html`, `index-i18n.js`, `src/styles.css` or `tailwind.conf
 
 The dark section under the hero shows what the app looks like before launch. The film loads and plays only when pressed. Its own text is English in every language.
 
-To replace the film: `sh scripts/film.sh <film.mp4> [poster time in seconds]` (needs ffmpeg), then `npm run build` and commit.
+Use the landing cut of the film (`Syll-product-film-landing.mp4`, which opens on "Meet Syll."), not the social media one; both are made in the iOS app repo (`docs/product-film.md`). To replace the film: `sh scripts/film.sh <film.mp4> [poster time in seconds]` (needs ffmpeg), then `npm run build` and commit.
 
 ## Waitlist
 
