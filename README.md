@@ -20,6 +20,12 @@ After changing `index.html`, `index-i18n.js`, `src/styles.css` or `tailwind.conf
 - **Collections**: names and topics are `CATALOG` in `index-i18n.js`, copied from the backend's translated catalogs (`content/build/<slug>/translations/*.catalog.json`); "+N" is the collection's topic count (`content-pipeline/collections`). IELTS and TOEIC are not in the pipeline yet: their topics are the seed's until they are.
 - "10+ kinds of practice" counts the resolver's question variants (11).
 
+## Film
+
+The dark section under the hero shows what the app looks like before launch. The film loads and plays only when pressed. Its own text is English in every language.
+
+Use the landing cut of the film (`Syll-product-film-landing.mp4`, which opens on "Meet Syll."), not the social media one; both are made in the iOS app repo (`docs/product-film.md`). To replace the film: `sh scripts/film.sh <film.mp4> [poster time in seconds]` (needs ffmpeg), then `npm run build` and commit.
+
 ## Waitlist
 
 - The page calls the waitlist's own Supabase project directly, no backend: `POST <supabaseUrl>/rest/v1/rpc/join_waitlist` with the anon key (`waitlist` in `SYLL_LANDING`). The anon key is public by design; RLS keeps the table closed to it, so it can only call the function.
@@ -42,11 +48,12 @@ After changing `index.html`, `index-i18n.js`, `src/styles.css` or `tailwind.conf
 
 | Event | When | Props |
 |---|---|---|
-| `cta_click` | nav button | `place` |
+| `cta_click` | nav button, or the button under the film | `place` (`nav`, `film`) |
 | `waitlist_start` | first focus in the email field | `place` (`hero`, `mid`, `final`) |
 | `waitlist_join` | signup accepted | `place` |
 | `waitlist_error` | signup refused or failed | `place`, `reason` (`invalid`, `rate`, `network`) |
 | `store_click` | a store button | `store`, `place` (`hero`, `mid`, `final`) |
+| `video_play`, `video_end` | the film started, or watched to the end | `place` (`film`) |
 | `language_change` | language picker | `to` |
 
 ## Privacy and Terms
