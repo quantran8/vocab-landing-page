@@ -13,10 +13,10 @@ vm.runInNewContext(read('index-i18n.js'), sandbox);
 const { LANGS, STRINGS } = sandbox.window.SYLL_I18N;
 const urlOf = code => (code === 'en' ? SITE : `${SITE}${code.toLowerCase()}/`);
 
-// Cloudflare and browsers keep CSS and JS for hours: a content hash in the URL makes a deploy take effect at once.
-const hash = f => createHash('sha256').update(read(f)).digest('hex').slice(0, 8);
+// Cloudflare and browsers keep CSS, JS and the film for hours: a content hash in the URL makes a deploy take effect at once.
+const hash = f => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 8);
 let source = read('index.html');
-for (const file of ['assets/styles.css', 'index-i18n.js']) {
+for (const file of ['assets/styles.css', 'index-i18n.js', 'assets/film.mp4', 'assets/film-720.mp4', 'assets/film-poster.jpg']) {
   source = source.replace(new RegExp(`"${file.replaceAll('.', '\\.')}(\\?v=\\w+)?"`), `"${file}?v=${hash(file)}"`);
 }
 writeFileSync(new URL('index.html', root), source);

@@ -252,12 +252,13 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
   #pzBoard.won .pz-full { opacity: 1; }
 }
 </style>
-<link rel="stylesheet" href="../assets/styles.css?v=4f9359ce">
+<link rel="stylesheet" href="../assets/styles.css?v=cea08989">
 </head>
 <body>
 
 <svg width="0" height="0" class="absolute" aria-hidden="true">
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8.5" y="3" width="7" height="11" rx="3.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -335,6 +336,26 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
     </div>
   </div>
 </header>
+
+<!-- ============ FILM ============ -->
+<!-- What the app looks like, before anyone can install it. Loads and plays only when pressed (film() below).
+     Files: scripts/film.sh. Without script, the browser's own player. -->
+<section class="film" id="film">
+  <div class="wrap text-center">
+    <h2 class="display in-view text-balance text-[clamp(40px,6.4vw,76px)]" data-i18n="film.h2">Uma primeira olhada no Syll.</h2>
+  </div>
+  <div class="film-stage" id="filmStage">
+    <video id="filmVideo" poster="../assets/film-poster.jpg?v=dd536ae5" width="1920" height="1080" preload="none" playsinline controls data-i18n-aria="film.h2" aria-label="Uma primeira olhada no Syll.">
+      <source src="../assets/film-720.mp4?v=a41a9ba3" type="video/mp4" media="(max-width: 767px)">
+      <source src="../assets/film.mp4?v=3143b188" type="video/mp4">
+    </video>
+    <button class="film-hit" id="filmPlay" type="button" data-i18n-aria="film.play" aria-label="Reproduzir o vídeo" hidden><span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span></button>
+  </div>
+  <div class="mt-9 text-center md:mt-11">
+    <a class="btn film-cta" href="#get" data-only="live" data-i18n="nav.cta">Baixe grátis</a>
+    <a class="btn film-cta" href="#get" data-only="prelaunch" data-i18n="nav.ctaWait">Entrar na lista de espera</a>
+  </div>
+</section>
 
 <!-- ============ COLLECTIONS ============ -->
 <!-- Names and topics come from the backend's catalogs (CATALOG in index-i18n.js); "+N" counts the collection's other topics. -->
@@ -611,7 +632,7 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
 
 <!-- Rive web runtime (Syllie). The .wasm is pointed at the same version in the script below. -->
 <script src="https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.47.1/rive.js"></script>
-<script src="../index-i18n.js?v=1ea06c00"></script>
+<script src="../index-i18n.js?v=0b951400"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -750,6 +771,23 @@ html[data-launch="prelaunch"] [data-only="live"], html[data-launch="live"] [data
       if (href[a.dataset.store]) { a.href = href[a.dataset.store]; a.rel = 'noopener'; }
       a.addEventListener('click', () => track('store_click', { store: a.dataset.store, place: a.dataset.place }));
     });
+  })();
+
+  // Film: our play button over the poster, the browser's controls once it has been pressed.
+  (function film() {
+    const video = $('#filmVideo'), button = $('#filmPlay');
+    let rested = false;
+    video.controls = false; button.hidden = false;
+    button.addEventListener('click', () => {
+      button.hidden = true; video.controls = true;
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* the controls stay for another try */ });
+      track('video_play', { place: 'film' });
+    });
+    // The film fades to white: rest on its logo instead, and start over on the next play.
+    video.addEventListener('ended', () => { rested = true; video.currentTime = video.duration - 1.5; track('video_end', { place: 'film' }); });
+    video.addEventListener('play', () => { if (rested) { rested = false; video.currentTime = 0; } });
+    document.querySelectorAll('.film-cta').forEach(a => a.addEventListener('click', () => track('cta_click', { place: 'film' })));
   })();
 
   // Waitlist: one form per [data-waitlist] host; a signup turns every one into the confirmation.

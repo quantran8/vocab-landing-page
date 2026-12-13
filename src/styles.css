@@ -43,6 +43,30 @@
   .opt-ok { @apply border-green-500 bg-green-50 text-green-800 shadow-[0_3px_0_theme(colors.green.200)]; }
   .opt-off { @apply border-ink-200 bg-white text-ink-400 shadow-[0_3px_0_theme(colors.ink.200)]; }
 
+  /* Film: a dark stage under the hero, as large as fits the window */
+  .film { @apply overflow-hidden bg-ink-950 pb-16 pt-20 text-white md:pb-24 md:pt-28; }
+  .film:lang(ja) { word-break: auto-phrase; }
+  .film-stage { @apply relative mx-auto mt-10 aspect-video overflow-hidden bg-ink-900 md:mt-14 md:rounded-[28px]; width: 100%; }
+  .film-stage video { @apply block h-full w-full; }
+  .film-hit { @apply absolute inset-0 grid place-items-center; }
+  .film-hit[hidden] { display: none; }
+  .film-hit:focus-visible { outline-offset: -4px; }
+  .film-play { @apply grid h-14 w-14 place-items-center rounded-full bg-blue-500 text-white shadow-[0_4px_0_theme(colors.blue.700)] transition md:h-24 md:w-24; }
+  .film-hit:hover .film-play { @apply bg-blue-600; }
+  .film-hit:active .film-play { @apply translate-y-1 shadow-none; }
+  .film-play svg { @apply h-6 w-6 md:h-10 md:w-10; }
+  .film-cta { @apply !bg-white !text-ink-950 !shadow-[0_4px_0_theme(colors.ink.400)] active:!shadow-none; }
+  @media (min-width: 768px) {
+    .film-stage { width: min(1360px, calc(100% - 64px), max(640px, calc((100svh - 128px) * 16 / 9))); }
+  }
+  /* The stage grows into place as it scrolls in. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+      .film-stage { animation: filmGrow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    }
+  }
+  @keyframes filmGrow { from { transform: scale(.82); } }
+
   /* Hero demo (heroDemo below): the app's tiles and the labels under the phone */
   .cap { @apply grid gap-1.5 text-start; }
   .cap-seg { @apply block h-1.5 overflow-hidden rounded-full bg-ink-200; }
