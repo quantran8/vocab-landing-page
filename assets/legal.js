@@ -20,4 +20,7 @@
     try { localStorage.setItem('syll-lang', b.dataset.lang); } catch (e) { /* storage blocked */ }
   }));
   apply(detect());
+  // Both languages carry the section, so it is found by name in the visible one.
+  const section = location.hash.slice(1);
+  if (section) document.querySelector(`article:not([hidden]) [data-section="${CSS.escape(section)}"]`)?.scrollIntoView();
 })();

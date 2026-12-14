@@ -43,7 +43,7 @@ Use the landing cut of the film (`Syll-product-film-landing.mp4`, which opens on
 ## Analytics (PostHog)
 
 - PostHog is shared with the app, so landing and product data live in one place. `analytics.key` is the project API key (Project settings → Project API key; public by design, empty = nothing sent); `analytics.host` is the project's region, `https://us.i.posthog.com` or `https://eu.i.posthog.com`. Localhost and `file:` are not counted.
-- No consent banner: `persistence: 'memory'` keeps the anonymous id in memory only, with no cookie or `localStorage`, so each page load counts as a new visitor and unique-visitor numbers run high. Autocapture and session recording are off; turning recording on needs a consent banner first.
+- No consent needed for events: `persistence: 'memory'` keeps the anonymous id in memory only, with no cookie or `localStorage`, so each page load counts as a new visitor and unique-visitor numbers run high. Autocapture is off; session replay runs only after consent (below).
 - `$pageview` is captured automatically, with UTM tags and referrer from the URL; `lang` and `mode` are registered on every event. Events need no setup in PostHog; build the funnel `$pageview` → `waitlist_start` → `waitlist_join` in Product analytics. Events:
 
 | Event | When | Props |
@@ -56,12 +56,21 @@ Use the landing cut of the film (`Syll-product-film-landing.mp4`, which opens on
 | `video_play`, `video_end` | the film started, or watched to the end | `place` (`film`) |
 | `language_change` | language picker | `to` |
 
+## Session replay
+
+- Off until the visitor agrees in the card (`#replay`), which shows once they have scrolled half a screen (before the film) or after 10 seconds, and never while they type in a field. Replays miss what came before the answer. Both buttons look the same and ignoring the card means no.
+- Consent covers one visit, as the card says: `allow` lives in `sessionStorage` (`syll-replay`) and carries over to reloads and language pages in the same tab. `localStorage` (`syll-replay`) only remembers that the question was answered. "Replay settings" in the footer opens the card again; "No thanks" stops the recording.
+- The copy must keep saying that the visit is replayed ("replay this visit"): "help us improve" alone is not consent to a recording.
+- Inputs are masked, and so is any text under `[data-private]` (the email in the waitlist confirmation). Put that attribute on anything new that shows user data. Never `identify` a visitor with their waitlist email: replays are promised to be anonymous.
+- In PostHog: Session Replay on, and its retention set to 30 days, the period `privacy.html` states. Change both together.
+- On localhost and `file:` the card shows but nothing is recorded. To see it again after answering, use "Replay settings" in the footer, or clear `syll-replay` from both storages.
+
 ## Privacy and Terms
 
 - `privacy.html` and `terms.html`, English and Vietnamese on one page (`assets/legal.js` picks by `?lang=`, then the landing's saved `syll-lang`, then the browser; English is the binding version). Shared styles: `assets/legal.css`.
 - Placeholders marked `[LEGAL ENTITY NAME]`, `[ADDRESS, COUNTRY]`, `[COUNTRY]` (highlighted yellow on the page) must be filled before launch.
-- Written for users: the privacy policy names kinds of providers, not vendors. Only Google AdMob is named (AdMob's policy requires it), plus Apple/Google for sign-in and payments.
-- Providers behind those kinds, for answering data requests and store privacy forms: Supabase (auth, database, waitlist), Oracle Cloud and Cloudflare R2 (hosting, audio), Azure Speech (pronunciation), Anthropic and ElevenLabs (words users add), PostHog EU (website analytics).
+- Written for users: the privacy policy names kinds of providers, not vendors. Only Google AdMob (AdMob's policy requires it) and PostHog (visit replays, part of that consent) are named, plus Apple/Google for sign-in and payments.
+- Providers behind those kinds, for answering data requests and store privacy forms: Supabase (auth, database, waitlist), Oracle Cloud and Cloudflare R2 (hosting, audio), Azure Speech (pronunciation), Anthropic and ElevenLabs (words users add), PostHog EU (website analytics and replays).
 - A new kind of data or provider (a new SDK, analytics in the app, a change to the waitlist) means updating both languages and the date at the top.
 
 ## SEO
