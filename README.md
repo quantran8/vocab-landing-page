@@ -17,7 +17,7 @@ After changing `index.html`, `index-i18n.js`, `src/styles.css` or `tailwind.conf
 ## Content that must match the app
 
 - **Hero demo** (`heroDemo` in the page script): Match → Spell → Listen → the end of a lesson, at the app's 390×844 pt. Only exercises the backend's practice-resolver plans for lessons belong here (select, typing, flyReorder, match, recording); Fill in (cloze) and Fix (surgery) are not lesson exercises. Questions are the resolver's locale strings (`modules/practice-resolver/locale`), buttons and results the app's `Localizable.xcstrings`; meanings per language are `DEMO` in `index-i18n.js`. Syllie plays `CelebrateV2`, variant `fireworks`, from `assets/syllie.riv` (a copy of the app's file); the copy comes in when he lands (3 s).
-- **Collections**: names and topics are `CATALOG` in `index-i18n.js`, copied from the backend's translated catalogs (`content/build/<slug>/translations/*.catalog.json`); "+N" is the collection's topic count (`content-pipeline/collections`). IELTS and TOEIC are not in the pipeline yet: their topics are the seed's until they are.
+- **Collections**: names and topics are `CATALOG` in `index-i18n.js`, copied from the backend's translated catalogs (`content/build/<slug>/translations/*.catalog.json`); "+N" is the collection's topic count (`content-pipeline/collections`). Advanced is the C1–C2 part of Essential, not a card. Academic English and TOEFL are placeholders (names, topics, levels, marks) until the backend has those collections.
 - "10+ kinds of practice" counts the resolver's question variants (11).
 
 ## Film
